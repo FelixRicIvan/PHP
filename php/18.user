@@ -1,0 +1,25 @@
+<html>
+    <head><title>Manage Users</title></head>
+    <body>
+    <?php
+        error_reporting(0);
+        session_start();
+        if (!$_SESSION["id"]) {
+            echo "Input username";
+            echo "<meta http-equiv=REFRESH content='3, url=2.login.html'>";
+        }
+        else{   
+            echo "<h1>MManage Users</h1>
+                [<a href=14.user_add_form.php>New User</a>] [<a href=11.bulletin.php>Return to bulletin</a>]<br>
+                <table border=1>
+                    <tr><td></td><td>Username</td><td>Password</td></tr>";
+            $conn=mysqli_connect("120.105.96.90", "immust", "immustimmust", "immust");
+            $result=mysqli_query($conn, "select * from user");
+            while ($row=mysqli_fetch_array($result)){
+                echo "<tr><td><a href=19.user_edit_form.php?id={$row['id']}>Edit</a>||<a href=17.user_delete.php?id={$row['id']}>Delete</a></td><td>{$row['id']}</td><td>{$row['pwd']}</td></tr>";
+            }
+            echo "</table>";
+        }
+    ?> 
+    </body>
+</html>
